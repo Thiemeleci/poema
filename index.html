@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2b0710" />
+  <meta name="description" content="Uma pequena surpresa preparada com carinho para Hellen." />
+  <title>Uma surpresa para você, Hellen</title>
+
+  <!-- Fontes: serifada elegante para títulos + confortável para o poema.
+       Caso não haja internet, o navegador usa as fontes serifadas de reserva. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============================================================
+       1. TELA DE ACESSO (login)
+       ============================================================ -->
+  <section class="screen screen--login is-active" id="login-screen" aria-label="Tela de acesso">
+    <!-- Partículas luminosas e corações discretos ao fundo.
+         São geradas dinamicamente pelo JavaScript. -->
+    <div class="particles" id="login-particles" aria-hidden="true"></div>
+
+    <div class="login__inner">
+      <!-- Coração central com pulsação suave (SVG para forma limpa) -->
+      <div class="heart heart--login" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="presentation">
+          <defs>
+            <linearGradient id="heartGlow" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e88aa2" />
+              <stop offset="100%" stop-color="#8a1c3f" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+            fill="url(#heartGlow)" />
+        </svg>
+      </div>
+
+      <h1 class="login__title">Preparei uma pequena surpresa para você...</h1>
+      <p class="login__subtitle">Algumas coisas merecem ser descobertas no momento certo.</p>
+
+      <form class="login__form" id="login-form" novalidate>
+        <label class="sr-only" for="password">Senha de acesso</label>
+        <input
+          class="login__input"
+          id="password"
+          name="password"
+          type="password"
+          inputmode="numeric"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="Digite a senha"
+          aria-describedby="login-error" />
+
+        <button class="btn btn--unlock" type="submit">Desbloquear minha surpresa ❤️</button>
+
+        <!-- Mensagem delicada em caso de senha incorreta -->
+        <p class="login__error" id="login-error" role="alert" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2. TELA DA CARTA
+       ============================================================ -->
+  <main class="screen screen--letter" id="letter-screen" aria-label="Sua carta" hidden>
+    <!-- Partículas discretas ao fundo do papel -->
+    <div class="particles particles--paper" id="letter-particles" aria-hidden="true"></div>
+
+    <!-- Indicador discreto de progresso da leitura -->
+    <div class="progress" aria-hidden="true">
+      <div class="progress__bar" id="progress-bar"></div>
+    </div>
+
+    <!-- Seção de boas-vindas: aparece imediatamente após o login,
+         preenchendo o espaço antes da carta. -->
+    <section class="welcome" aria-label="Boas-vindas">
+      <div class="card card--welcome">
+        <p class="welcome__text">
+          Meu amor, talvez eu nunca encontre palavras suficientes para explicar o quanto amo você. Sua presença tornou meus dias mais bonitos, seu sorriso despertou sentimentos que eu nem sabia que existiam e, desde que você chegou, tudo ganhou um significado diferente. De todos os caminhos que a vida poderia ter escolhido para mim, sou grato por aquele que me levou até você. Porque, sem que eu percebesse, encontrei em você muito mais do que alguém para amar: encontrei alguém que faz meus dias terem mais sentido, meu coração encontrar paz e meu futuro parecer ainda mais bonito. Se a vida me permitisse escolher novamente, em qualquer tempo ou lugar, eu sempre escolheria poder encontrar você. Escolheria poder conhecer cada detalhe seu, me encantar pelo seu sorriso e me apaixonar por esse seu jeitinho tão único. Escolheria viver novamente cada conversa, cada abraço, cada olhar e cada pequeno momento ao seu lado. Porque, mesmo que tivesse que percorrer mil caminhos diferentes até chegar a você, ainda assim faria tudo outra vez, só para ter a felicidade de encontrar você no final. Eu amo você minha Hellen.
+        </p>
+      </div>
+
+      <div class="card card--welcome card--welcome-sm">
+        <p class="welcome__text welcome__text--center">
+          Espero que goste do que eu preparei para você ❤️
+        </p>
+      </div>
+
+      <!-- Seta apontando para baixo, com animação suave -->
+      <div class="scroll-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="presentation">
+          <path d="M12 16.5l-6-6 1.4-1.4L12 13.7l4.6-4.6L18 10.5z" fill="currentColor" />
+        </svg>
+        <span class="scroll-hint__label">role para ler</span>
+      </div>
+    </section>
+
+    <article class="letter">
+      <header class="letter__header">
+        <p class="letter__for">Para você, Hellen ❤️</p>
+        <h1 class="letter__title">Até encontrar você, Hellen</h1>
+        <div class="ornament" aria-hidden="true">
+          <span class="ornament__line"></span>
+          <span class="ornament__mark">❦</span>
+          <span class="ornament__line"></span>
+        </div>
+      </header>
+
+      <!-- Poema — texto integral, preservado palavra por palavra.
+           Cada <p> é uma estrofe; <br> preserva as quebras originais. -->
+      <div class="poem" id="poem">
+        <p class="stanza reveal">
+          Houve um tempo em que eu já não sabia o que procurava,<br />
+          caminhava sem saber exatamente aonde queria chegar,<br />
+          talvez procurando em tantos lugares<br />
+          algo que, no fundo, só um encontro poderia revelar.
+        </p>
+
+        <p class="stanza reveal">
+          A vida me ensinou que nem todo sentimento é abrigo,<br />
+          que algumas histórias deixam marcas pelo caminho,<br />
+          mas então você apareceu, Hellen,<br />
+          e, de repente, o mundo pareceu um pouco mais bonito.
+        </p>
+
+        <p class="stanza reveal">
+          Não sei explicar o que acontece quando olho nos seus olhos,<br />
+          mas existe algo neles que me faz querer ficar.<br />
+          Como se, por alguns instantes,<br />
+          todas as incertezas encontrassem um lugar para descansar.
+        </p>
+
+        <p class="stanza reveal">
+          Não quero prometer que todos os dias serão perfeitos,<br />
+          nem dizer que nunca teremos dias difíceis.<br />
+          Quero apenas que saiba que, se depender de mim,<br />
+          farei dos meus gestos a certeza de que você não está sozinha.
+        </p>
+
+        <p class="stanza reveal">
+          Porque encontrar alguém especial não é apenas sentir borboletas,<br />
+          é encontrar paz mesmo quando o mundo parece desabar.<br />
+          É descobrir que um abraço pode ser o lugar mais bonito do mundo<br />
+          e que, às vezes, tudo o que precisamos é de alguém para ficar.
+        </p>
+
+        <!-- Últimas quatro estrofes: tratamento visual especial -->
+        <p class="stanza stanza--final reveal">
+          E se algum dia você perguntar o que mudou em mim,<br />
+          talvez eu não encontre palavras suficientes para explicar.<br />
+          Mas sei que, antes de você, eu não conhecia<br />
+          a beleza que existe em ter alguém especial para amar.
+        </p>
+
+        <!-- Trecho destacado, com revelação gradual -->
+        <p class="stanza stanza--final stanza--featured reveal" id="featured-stanza">
+          E se a vida me perguntasse onde gostaria de estar,<br />
+          não precisaria procurar muito para responder:<br />
+          em qualquer lugar, em qualquer momento,<br />
+          desde que exista a possibilidade de estar com você.
+        </p>
+
+        <p class="stanza stanza--final reveal">
+          Hellen, talvez eu tenha passado tanto tempo procurando algo<br />
+          sem sequer saber como seria quando encontrasse.<br />
+          Mas, se existe uma coisa que hoje consigo entender,<br />
+          é que você fez toda a espera valer a pena.
+        </p>
+
+        <!-- Último parágrafo, que termina com o coração vermelho -->
+        <p class="stanza stanza--final stanza--heart reveal" id="last-stanza">
+          E você tem despertado em mim essa vontade bonita<br />
+          de descobrir tudo o que ainda podemos viver. <span class="beat">❤️</span>
+        </p>
+      </div>
+
+      <!-- Encerramento da carta -->
+      <footer class="letter__closing reveal">
+        <div class="ornament ornament--soft" aria-hidden="true">
+          <span class="ornament__line"></span>
+          <span class="ornament__mark">❤</span>
+          <span class="ornament__line"></span>
+        </div>
+
+        <p class="closing__phrase">
+          Às vezes, as surpresas mais bonitas da vida chegam sem aviso, sem grandes explicações e sem precisar de muitas palavras. Simplesmente acontecem, tocam a nossa alma e nos fazem sentir algo tão especial que, por mais que tentemos, nenhuma palavra seria capaz de traduzir. Algumas coisas não precisam ser explicadas, porque o coração simplesmente sabe. ❤️
+        </p>
+
+        <p class="closing__sign">
+          Com amor, do homem mais feliz do mundo por ter encontrado você.
+        </p>
+
+        <div class="heart heart--closing" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="presentation">
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              fill="#8a1c3f" />
+          </svg>
+        </div>
+      </footer>
+    </article>
+
+    <!-- Botão flutuante: voltar ao início da carta -->
+    <button class="to-top" id="to-top" type="button" aria-label="Voltar ao início da carta">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 5l-7 7 1.4 1.4L11 8.8V19h2V8.8l4.6 4.6L19 12z" fill="currentColor" />
+      </svg>
+    </button>
+
+    <!-- Trilha sonora (opcional). O botão só aparece se o MP3 existir.
+         Basta colocar um arquivo em assets/audio/trilha.mp3 -->
+    <button class="music" id="music-toggle" type="button" hidden
+      aria-label="Reproduzir música" aria-pressed="false">
+      <svg class="music__icon music__icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M8 5v14l11-7z" fill="currentColor" />
+      </svg>
+      <svg class="music__icon music__icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor" />
+      </svg>
+    </button>
+    <audio id="bg-music" loop preload="none" src="assets/audio/trilha.mp3"></audio>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
